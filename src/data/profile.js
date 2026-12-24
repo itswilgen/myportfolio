@@ -1,6 +1,6 @@
 import profilePhoto from "../components/images/profile-1.webp";
 import aboutPhoto from "../components/images/profile-2.webp";
-import { RESUME_DOWNLOAD, SOCIAL_LINKS } from "../constants/theme";
+import { RESUME_FILE, SOCIAL_LINKS } from "../constants/theme";
 
 export const DEFAULT_PROFILE = {
   id: "local-profile",
@@ -18,7 +18,7 @@ export const DEFAULT_PROFILE = {
   availability: "Open to freelance projects and collaborations",
   profileImageUrl: profilePhoto,
   aboutImageUrl: aboutPhoto,
-  resumeUrl: RESUME_DOWNLOAD.href,
+  resumeUrl: RESUME_FILE,
   email: SOCIAL_LINKS.email,
   socialLinks: {
     github: SOCIAL_LINKS.github,
@@ -27,5 +27,3 @@ export const DEFAULT_PROFILE = {
   },
   heroStats: [],
 };
-
-export const DEFAULT_PAYMENT_PROOFS = [];

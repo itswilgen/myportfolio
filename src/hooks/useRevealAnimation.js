@@ -1,10 +1,9 @@
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
-import { gsap, ScrollTrigger } from "../animations/gsapConfig";
+import { gsap } from "../animations/gsapConfig";
 import { motionTokens } from "../animations/motionTokens";
 
 export function useRevealAnimation({
-  threshold = 0.1,
   direction = "up",
   distance = motionTokens.distance.standard,
   duration = motionTokens.duration.section,

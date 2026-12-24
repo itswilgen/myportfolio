@@ -1,27 +1,14 @@
 import { ArrowLeft, ArrowUpRight, Check, Code2 } from "lucide-react";
-import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import EmptyState from "../components/ui/EmptyState";
-import LoadingState from "../components/ui/LoadingState";
 import { getPublicProject } from "../services/contentService";
 
 export default function ProjectDetail() {
   const { id } = useParams();
-  const [state, setState] = useState({ project: null, loading: true, error: "" });
-  useEffect(() => {
-    let active = true;
-    setState({ project: null, loading: true, error: "" });
-    getPublicProject(id).then((project) => {
-      if (active) setState({ project, loading: false, error: "" });
-    }).catch((error) => {
-      if (active) setState({ project: null, loading: false, error: error.message });
-    });
-    return () => { active = false; };
-  }, [id]);
+  const project = getPublicProject(id);
 
-  if (state.loading) return <div className="detail-page section-container"><LoadingState label="Loading project" /></div>;
-  if (!state.project) return <div className="detail-page section-container"><EmptyState title={state.error ? "Could not load this project" : "Project not found"} description={state.error || "This project may be unpublished or the link may be incorrect."} action={<Link className="btn-primary" to="/#projects">Back to projects</Link>} /></div>;
-  const project = state.project;
+  if (!project) return <div className="detail-page section-container"><EmptyState title="Project not found" description="The link may be incorrect, or this project is not public." action={<Link className="btn-primary" to="/#projects">Back to projects</Link>} /></div>;
+
   return (
     <article className="detail-page">
       <div className="section-container">

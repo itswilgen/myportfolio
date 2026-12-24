@@ -13,6 +13,7 @@ import { useSiteData } from "../../contexts/SiteDataContext";
 import { DEFAULT_PROFILE } from "../../data/profile";
 import { useTilt } from "../../hooks/useTilt";
 import PageWrapper from "../../layouts/PageWrapper";
+import ResumeLink from "../ui/ResumeLink";
 
 export default function Contact() {
   const { profile } = useSiteData();
@@ -57,11 +58,9 @@ export default function Contact() {
               Have a product, system, or interface to build?
             </h2>
             <p className="mt-4 text-base leading-7 text-muted">
-              {content.availability ||
-                "I’m open to discussing thoughtful web projects and collaborations."}{" "}
-              Tell me what you’re working on and where you need help.
+              {content.availability}. Tell me what you’re working on and where you need help.
             </p>
-            <div className="contact-actions mt-8 flex flex-wrap gap-3">
+            <div className="contact-actions">
               <a className="btn-primary" href={`mailto:${content.email}`}>
                 <Mail size={18} /> Email {content.name.split(" ")[0]}
               </a>
@@ -81,6 +80,7 @@ export default function Contact() {
                   </>
                 )}
               </button>
+              <ResumeLink href={content.resumeUrl} className="btn-secondary" />
             </div>
           </div>
           <div className="contact-links relative z-10">

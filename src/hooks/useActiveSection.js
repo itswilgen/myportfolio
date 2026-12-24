@@ -4,7 +4,7 @@ import { getSectionId } from "../utils/scrollTo";
 
 /**
  * Tracks which portfolio section is currently in the viewport.
- * Returns the active section id string (e.g. "about").
+ * Returns the active section id string (e.g. "skills").
  */
 export function useActiveSection(enabled = true) {
   const [activeSection, setActiveSection] = useState("home");

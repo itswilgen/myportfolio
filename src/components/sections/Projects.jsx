@@ -2,9 +2,9 @@ import { Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useSiteData } from "../../contexts/SiteDataContext";
 import PageWrapper from "../../layouts/PageWrapper";
-import ProjectCard from "../cards/ProjectCard";
 import EmptyState from "../ui/EmptyState";
 import LoadingState from "../ui/LoadingState";
+import ProjectCoverflow from "./ProjectCoverflow";
 
 export default function Projects() {
   const { projects, loading } = useSiteData();
@@ -34,7 +34,7 @@ export default function Projects() {
           <label className="search-control"><span className="sr-only">Search projects</span><Search size={18} /><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search projects" /></label>
         </div>
         {loading ? <LoadingState label="Loading projects" /> : filtered.length ? (
-          <div className="project-grid">{filtered.map((project, index) => <ProjectCard key={project.databaseId || project.id} project={project} revealIndex={index + 2} />)}</div>
+          <ProjectCoverflow key={filtered.map((project) => project.id).join()} projects={filtered} />
         ) : <EmptyState title="No projects found" description="Try a different status or search term." action={<button type="button" className="btn-secondary" onClick={() => { setStatus("All"); setQuery(""); }}>Clear filters</button>} />}
       </div>
     </PageWrapper>

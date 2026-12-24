@@ -2,7 +2,8 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
@@ -15,18 +16,15 @@
       property="og:description"
       content="The portfolio of Wilgen Rivas, a full-stack developer and UI/UX designer building thoughtful digital products."
     />
-    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:image" content="https://my-portfolio-seven-delta-95.vercel.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Wilgen Rivas, full-stack developer from Tanjay City, Philippines" />
+    <meta property="og:url" content="https://my-portfolio-seven-delta-95.vercel.app/" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:type" content="website" />
     <title>Wilgen Rivas | Full-Stack Developer</title>
-    <script>
-      (() => {
-        let saved = "system";
-        try { saved = localStorage.getItem("wg-theme") || "system"; } catch { /* Storage can be disabled. */ }
-        const dark = saved === "dark" || (saved === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
-        document.documentElement.classList.toggle("dark", dark);
-        document.documentElement.dataset.theme = saved;
-      })();
-    </script>
+    <script src="/theme-init.js"></script>
   </head>
   <body>
     <div id="root"></div>

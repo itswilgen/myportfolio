@@ -8,6 +8,7 @@ import { useRef } from "react";
 import { useSiteData } from "../../contexts/SiteDataContext";
 import { DEFAULT_PROFILE } from "../../data/profile";
 import { scrollToSection } from "../../utils/scrollTo";
+import ResumeLink from "../ui/ResumeLink";
 
 export default function Hero() {
   const { profile } = useSiteData();
@@ -65,6 +66,7 @@ export default function Hero() {
             <a className="btn-secondary" href={`mailto:${content.email}`}>
               <Mail size={17} /> Contact me
             </a>
+            <ResumeLink href={content.resumeUrl} className="btn-secondary" />
           </div>
           {content.heroStats?.length > 0 && (
             <dl className="hero-stats">

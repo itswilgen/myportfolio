@@ -1,11 +1,11 @@
 
 # WG.DEV Portfolio
 
-Wilgen Rivas’ React 18 + Vite portfolio and private Supabase-backed content manager. The public site remains usable without Supabase by reading the preserved local profile and AquaFill, Petron Inventory, and Whisper records. Admin features require Supabase.
+Wilgen Rivas’ React 18 + Vite portfolio and private Supabase-backed content manager. The public site reads its content from `src/data/` and never contacts Supabase. The admin features require Supabase, and edits made there do not change the public site.
 
 ## Local development
 
-Requirements: Node.js 18+ and npm.
+Requirements: Node.js 22.13+ and npm.
 
 ```bash
 npm install
@@ -16,6 +16,7 @@ npm run dev
 Available checks:
 
 ```bash
+npm test
 npm run lint
 npm run build
 npm run preview
@@ -51,7 +52,7 @@ The migration creates private `profile-images`, `project-images`, `payment-proof
 
 The certificates migration creates the private `certificate-files` bucket. Certificate images use `certificates/images/` paths and PDF documents use `certificates/documents/` paths. Public access is limited to files referenced by published certificate records.
 
-The three existing project images stay bundled as reliable fallbacks. After Supabase is configured, an administrator can upload replacements from each project edit screen. No payment-proof records are seeded.
+To show a resume button, put the PDF in `public/` and set `RESUME_FILE` in `src/constants/theme.js`. No payment-proof records are seeded.
 
 ## Admin routes
 
@@ -82,7 +83,7 @@ Before production, set the Supabase Site URL to the deployed domain and add loca
 
 ## Data and security notes
 
-- Public queries return only published projects, profile content, and payment proofs.
+- Row-level security lets visitors read published rows only.
 - Draft media remains in private buckets and cannot be signed by anonymous visitors.
 - Admin registration is intentionally absent.
 - Deletes remove database records but retain uploaded files for manual recovery/cleanup.

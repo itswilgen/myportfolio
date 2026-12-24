@@ -1,8 +1,159 @@
 import aquaFillPreview from "../components/images/AquaFill.webp";
+import ayosPreview from "../components/images/Ayos.webp";
+import clsPreview from "../components/images/Cls.webp";
+import daleiPreview from "../components/images/Dalei.webp";
 import petronPreview from "../components/images/Petron.webp";
+import saninaPreview from "../components/images/Sanina.webp";
+import tanawPreview from "../components/images/Tanaw.webp";
 import whisperPreview from "../components/images/Whisper.webp";
 
 export const PROJECT_RECORDS = [
+  {
+    id: "ayos",
+    title: "AYOS",
+    subtitle: "Local Services Marketplace",
+    description:
+      "A marketplace for finding trusted local help in the Philippines. Customers find an approved provider, send a request, and follow the job until it is done.",
+    longDescription:
+      "AYOS connects people with skilled workers near them, for jobs like aircon cleaning, plumbing, wiring and phone repair. Every provider is reviewed before they can accept work. Providers see only a broad area until they accept a request, and only the customer can confirm that a job is complete. The React app uses a Laravel API and a PostgreSQL database. It runs on my own server with Docker, with two copies of the API so an update does not take the site offline.",
+    tags: ["React", "TypeScript", "Laravel", "PostgreSQL", "Redis", "Docker"],
+    image: ayosPreview,
+    imageAlt: "AYOS homepage with the headline The right help, right around you",
+    color: "#2563eb",
+    status: "Live",
+    github: "https://github.com/itswilgen/AYOS",
+    demo: "https://ayosofficial.com",
+    features: [
+      "Provider applications reviewed by an admin",
+      "Search by service and city",
+      "Job tracking from request to completion",
+      "Live chat between customer and provider",
+      "Reviews from customers with completed jobs",
+      "Email verification and two-step sign-in",
+    ],
+    stack: {
+      frontend: ["React", "TypeScript", "Vite", "Tailwind CSS", "GSAP"],
+      backend: ["Laravel 13", "Sanctum", "Fortify", "Reverb"],
+      database: ["PostgreSQL", "Redis"],
+      hosting: ["Docker", "Caddy", "Hostinger VPS"],
+    },
+  },
+  {
+    id: "dalei-reservation",
+    title: "Da'Lei Pickleball Courts",
+    subtitle: "Court Reservation System",
+    description:
+      "A booking system for four pickleball courts in San Jose, Negros Oriental. Players see open hours, book a court, and pay with cash or GCash.",
+    longDescription:
+      "Da'Lei is a reservation and operations system for a pickleball venue. Players check the live schedule, book by the hour, upload a GCash receipt, and manage their bookings. Staff and admins get their own tools. The hardest part was stopping double bookings, so there are three layers: a ten-minute hold in Redis, a lock per court, and a PostgreSQL rule that refuses overlapping bookings even if the app makes a mistake.",
+    tags: ["React", "TypeScript", "Node.js", "Express", "PostgreSQL", "Docker"],
+    image: daleiPreview,
+    imageAlt: "Da'Lei homepage with the headline Four courts, one sea breeze",
+    color: "#facc15",
+    status: "Completed",
+    github: "", // The code is in a private repository.
+    demo: "", // Add https://daleipickleballcourts.com when its server answers again.
+    features: [
+      "Live court schedule",
+      "Three layers of double-booking protection",
+      "Day and night prices",
+      "Cash and GCash with receipt upload",
+      "Reschedule and cancel",
+      "Separate tools for staff and admins",
+    ],
+    stack: {
+      frontend: ["React 19", "TypeScript", "Vite", "Tailwind CSS", "TanStack Query"],
+      backend: ["Node.js", "Express 5", "Prisma", "JWT cookie sessions"],
+      database: ["PostgreSQL", "Redis"],
+      hosting: ["Docker", "Nginx", "Hostinger VPS"],
+    },
+  },
+  {
+    id: "cls-website",
+    title: "CLS Website",
+    subtitle: "Lights and Sound Rental",
+    description:
+      "A website for Cotejar Lights and Sounds in Bindoy, Negros Oriental. As you scroll, a dark 3D stage comes alive with sound and lights.",
+    longDescription:
+      "Cotejar Lights and Sounds (CLS) rents lights and sound for events. The site opens on an empty stage, and scrolling brings in the speakers, the lights and the crowd. After the show, visitors can compare 21 packages with real prices and build their own show. People who turn off motion on their device get a calmer version.",
+    tags: ["React", "TypeScript", "Three.js", "GSAP", "Tailwind CSS"],
+    image: clsPreview,
+    imageAlt: "CLS website with a 3D stage, colored lights and the words Then it's showtime",
+    color: "#dc2626",
+    status: "Live",
+    github: "https://github.com/itswilgen/CLS-Website",
+    demo: "https://cls-website-4nt.pages.dev",
+    features: [
+      "3D stage that follows the scroll",
+      "21 packages with prices and stage drawings",
+      "Build your show package picker",
+      "Common questions and contact buttons",
+      "Event photo gallery",
+      "Calmer version for reduced motion",
+    ],
+    stack: {
+      frontend: ["React", "TypeScript", "Vite", "Tailwind CSS v4"],
+      motion: ["Three.js", "React Three Fiber", "GSAP ScrollTrigger", "Lenis"],
+      hosting: ["Cloudflare Pages"],
+    },
+  },
+  {
+    id: "sanina",
+    title: "SANINA",
+    subtitle: "Online Clothing Shop",
+    description:
+      "A unisex clothing shop with its own admin. The website and the store will share one stock count, so an item is never sold twice.",
+    longDescription:
+      "SANINA is a practice project that I am still building. Shoppers can browse by size and color, save items in a bag, and make an account with their addresses. Staff sign in with their own role: admin, manager or cashier. Next are online payments in test mode and a point-of-sale screen for the store.",
+    tags: ["React", "TypeScript", "Laravel", "PostgreSQL", "Three.js", "Docker"],
+    image: saninaPreview,
+    imageAlt: "SANINA homepage with clothes on a rail and the headline Wear less. Mean more.",
+    color: "#7f1d1d",
+    status: "In Development",
+    github: "", // Not on GitHub yet.
+    demo: "", // Not online yet.
+    features: [
+      "Shop filters for category, size and color",
+      "One stock count for every size and color",
+      "Shopping bag for guests and members",
+      "Customer accounts with saved addresses",
+      "Admin, manager and cashier roles",
+      "Product and stock management",
+    ],
+    stack: {
+      frontend: ["React", "TypeScript", "Vite", "Tailwind CSS", "Three.js", "GSAP"],
+      backend: ["Laravel 13", "Sanctum"],
+      database: ["PostgreSQL 17"],
+      tools: ["Docker"],
+    },
+  },
+  {
+    id: "tanaw-coffee",
+    title: "Tanaw Coffee",
+    subtitle: "Café Landing Page",
+    description:
+      "A landing page for a sample specialty café that serves Philippine coffee. It has a full menu, the coffee story, and a live open or closed sign.",
+    longDescription:
+      "Tanaw Coffee is a design project for a sample café in Baguio, so the address and contact details are not real. All the text, prices and hours come from simple data files, so an owner could change the menu without touching the design. The page is built ahead of time into plain files, with no server or database, to keep it fast.",
+    tags: ["React", "TypeScript", "Tailwind CSS", "Motion", "Vite"],
+    image: tanawPreview,
+    imageAlt: "Tanaw Coffee homepage with the headline Highland coffee, poured by hand",
+    color: "#b45309",
+    status: "Completed",
+    github: "https://github.com/itswilgen/TANAW",
+    demo: "https://tanaw-eta.vercel.app",
+    features: [
+      "Menu with categories and prices",
+      "Open or closed sign in Philippine time",
+      "Coffee process and photo gallery",
+      "Text and prices kept in simple data files",
+      "Search and sharing details made at build time",
+    ],
+    stack: {
+      frontend: ["React 19", "TypeScript", "Vite", "Tailwind CSS v4", "Motion"],
+      hosting: ["Vercel"],
+    },
+  },
   {
     id: "aquafill",
     title: "AquaFill",
@@ -46,7 +197,7 @@ export const PROJECT_RECORDS = [
     color: "#ef4444",
     status: "Completed",
     github: "https://github.com/itswilgen/petron-system",
-    demo: "https://petron-inventory.free.nf/",
+    demo: "", // https://petron-inventory.free.nf no longer exists.
     features: [
       "Fuel inventory monitoring",
       "POS transaction system",
@@ -66,6 +217,7 @@ export const PROJECT_RECORDS = [
   },
   {
     id: "whisper",
+    published: false, // Hidden until its demo and code links are fixed.
     title: "Whisper",
     subtitle: "Anonymous Confession Platform",
     description:

@@ -1,26 +1,22 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import { getPublicCertificates, getPublicPaymentProofs, getPublicProfile, getPublicProjects, getPublicSettings } from "../services/contentService";
+import { createContext, useContext } from "react";
+import { DEFAULT_PROFILE } from "../data/profile";
+import { PUBLIC_PROJECTS } from "../services/contentService";
+
+// Edits made in the admin are saved to the database only. They do not change the public site.
+const SITE_DATA = {
+  profile: DEFAULT_PROFILE,
+  projects: PUBLIC_PROJECTS,
+  certificates: [],
+  paymentProofs: [],
+  settings: {},
+  loading: false,
+  refresh: async () => {},
+};
 
 const SiteDataContext = createContext(null);
 
 export function SiteDataProvider({ children }) {
-  const [state, setState] = useState({ profile: null, projects: [], certificates: [], paymentProofs: [], settings: {}, loading: true, error: "" });
-
-  const refresh = useCallback(async () => {
-    setState((current) => ({ ...current, loading: true, error: "" }));
-    try {
-      const [profile, projects, certificates, paymentProofs, settings] = await Promise.all([
-        getPublicProfile(), getPublicProjects(), getPublicCertificates(), getPublicPaymentProofs(), getPublicSettings(),
-      ]);
-      setState({ profile, projects, certificates, paymentProofs, settings, loading: false, error: "" });
-    } catch (error) {
-      setState((current) => ({ ...current, loading: false, error: error.message }));
-    }
-  }, []);
-
-  useEffect(() => { refresh(); }, [refresh]);
-  const value = useMemo(() => ({ ...state, refresh }), [refresh, state]);
-  return <SiteDataContext.Provider value={value}>{children}</SiteDataContext.Provider>;
+  return <SiteDataContext.Provider value={SITE_DATA}>{children}</SiteDataContext.Provider>;
 }
 
 export function useSiteData() {

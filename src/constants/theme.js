@@ -11,7 +11,7 @@ export const COLORS = {
   textFaint: "rgba(232,244,253,0.35)",
 };
 
-export const NAV_LINKS = ["Home", "About", "Skills", "Projects", "Certificates", "Client Trust", "Contact"];
+export const NAV_LINKS = ["Home", "Skills", "Projects", "Contact"];
 
 export const BREAKPOINTS = {
   mobile: 640,
@@ -26,6 +26,6 @@ export const SOCIAL_LINKS = {
   facebook: "https://web.facebook.com/wilgen.rivas.16",
 };
 
-export const RESUME_DOWNLOAD = {
-  href: "https://drive.google.com/uc?export=download&id=1J9sEpN552eImALrfdc2SNC_AgU0je895",
-};
+// Path of the resume inside public/, for example "/wilgen-rivas-resume.pdf".
+// While this is empty, the site shows no resume button.
+export const RESUME_FILE = "";
